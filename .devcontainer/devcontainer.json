@@ -1,0 +1,31 @@
+{
+  "name": "D-07: Docker Registry",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest",
+      "moby": true,
+      "dockerDashComposeVersion": "v2"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-azuretools.vscode-docker",
+        "streetsidesoftware.code-spell-checker-german"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "editor.fontSize": 14,
+        "workbench.startupEditor": "readme"
+      }
+    }
+  },
+  "postCreateCommand": "echo '✅ Umgebung bereit!' && docker --version && echo '' && echo '👉 Starte mit: cat README.md'",
+  "forwardPorts": [5000, 5001],
+  "portsAttributes": {
+    "5000": { "label": "Private Registry", "onAutoForward": "notify" },
+    "5001": { "label": "Registry UI", "onAutoForward": "notify" }
+  },
+  "remoteUser": "vscode"
+}
